@@ -4,7 +4,7 @@
 
 Spinsanity is a fast reflex-and-focus game you play in the browser. Numbers are scattered across spinning rings, and you have to tap them in order (1, 2, 3 …) before the clock runs out. Every ring spins on its own, and any ring can flip between clockwise and anticlockwise at any moment. Challenge your friends and see who finds the most.
 
-▶️ **Play now:** `https://<your-username>.github.io/<repo-name>/`
+▶️ **Play now:** `https://akatiyar123.github.io/kram/`
 
 ---
 
