@@ -65,7 +65,8 @@ body.danger .tring .fg{stroke:var(--bad);filter:drop-shadow(0 0 9px rgba(255,77,
 .n{position:absolute;left:0;top:0;background:none;border:0;outline:0;font-weight:700;line-height:1;padding:.38em .32em;will-change:transform;touch-action:manipulation;color:var(--text);font-variant-numeric:tabular-nums}
 .n span{display:inline-block;position:relative;z-index:1;transition:color .2s}
 .n::before{content:"";position:absolute;left:50%;top:50%;width:2em;height:2em;margin:-1em 0 0 -1em;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.3);transition:opacity .18s,transform .3s cubic-bezier(.3,1.7,.5,1)}
-.n.found::before{opacity:1;transform:scale(1);box-shadow:0 0 14px rgba(255,107,125,.35)}
+.n.hit::before{animation:hitring .5s ease-out}
+.n.hit span{animation:hittext .5s ease-out}
 .n.wrong span{animation:shake .38s,redflash .6s}
 .n.reveal::before{border-color:var(--good);opacity:1;transform:scale(1);animation:ping 1s ease-out infinite}
 .n.reveal span{color:var(--good)}
@@ -177,6 +178,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:14px 0}
 
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 @keyframes redflash{0%,55%{color:var(--bad)}100%{color:inherit}}
+@keyframes hitring{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes hittext{0%,30%{color:var(--accent)}100%{color:inherit}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(94,230,168,.6)}100%{box-shadow:0 0 0 18px rgba(94,230,168,0)}}
 @keyframes pop{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
 @keyframes throb{0%,100%{opacity:1}50%{opacity:.55}}
@@ -463,7 +466,9 @@ field.addEventListener('pointerdown',e=>{
   if(el.classList.contains('found'))return;
   const v=+el.dataset.v;
   if(v===G.next){
-    el.classList.add('found');G.found++;G.next++;
+    el.classList.add('found');el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');
+    setTimeout(()=>el.classList.remove('hit'),550);
+    G.found++;G.next++;
     beep(600+G.found*9,.07,'sine',.12);
     const n=$('#hNext');n.classList.add('bump');setTimeout(()=>n.classList.remove('bump'),140);
     updateHUD();
